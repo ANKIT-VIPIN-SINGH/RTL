@@ -1,4 +1,4 @@
-module  #(
+module Synchronous_FIFO #(
     parameter DEPTH = 64,
     parameter WIDTH = 8
 ) (
@@ -16,13 +16,13 @@ module  #(
     reg [LOG_DEPTH:0] w_pntr;
     reg [LOG_DEPTH:0] r_pntr; 
 
-    reg [LOG_DEPTH - 1:0][WIDTH -1:0] memory;
+    reg [LOG_DEPTH - 1:0] memory [WIDTH -1:0];
 
     always @(posedge clk or posedge reset) begin
         if(reset) begin
             w_pntr <= 0;
         end
-        else begin
+        else if(w_en && !full) begin
             memory[w_pntr] <= d_in;
             w_pntr <= w_pntr + 1;
         end
@@ -32,7 +32,7 @@ module  #(
         if(reset) begin
             r_pntr <= 0;
         end
-        else begin
+        else if(r_en && !empty) begin
             d_out <= memory[r_pntr];
             r_pntr <= r_pntr + 1;
         end

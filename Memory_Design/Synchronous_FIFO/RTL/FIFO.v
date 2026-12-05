@@ -7,7 +7,7 @@ module Synchronous_FIFO #(
     input r_en,
     input reset,
     input [WIDTH - 1:0] d_in,
-    output reg [WIDTH - 1:0] d_out = 0,
+    output reg [WIDTH - 1:0] d_out,
     output full,
     output empty
 );
@@ -16,14 +16,14 @@ module Synchronous_FIFO #(
     reg [LOG_DEPTH:0] w_pntr;
     reg [LOG_DEPTH:0] r_pntr; 
 
-    reg [WIDTH - 1:0] memory [LOG_DEPTH - 1:0];
+    reg [WIDTH - 1:0] memory [0:DEPTH - 1];
 
     always @(posedge clk) begin
         if(reset) begin
             w_pntr <= 0;
         end
         else if(w_en && !full) begin
-            memory[w_pntr] <= d_in;
+            memory[w_pntr[LOG_DEPTH - 1:0]] <= d_in;
             w_pntr <= w_pntr + 1;
         end
     end
@@ -34,7 +34,7 @@ module Synchronous_FIFO #(
             d_out <= 0;
         end
         else if(r_en && !empty) begin
-            d_out <= memory[r_pntr];
+            d_out <= memory[r_pntr[LOG_DEPTH - 1:0]];
             r_pntr <= r_pntr + 1;
         end
     end

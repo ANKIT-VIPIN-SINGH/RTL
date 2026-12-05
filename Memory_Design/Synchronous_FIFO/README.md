@@ -4,7 +4,7 @@
 
 ## Overview
 
-This project contains an in-progress RTL implementation of a synchronous first-in, first-out (FIFO) buffer. A synchronous FIFO uses a common clock for read and write operations and preserves the order of stored data.
+This project contains a RTL implementation of a synchronous first-in, first-out (FIFO) buffer.
 
 ### Source
 
@@ -19,8 +19,6 @@ The current RTL source declares the following parameters:
 | `DEPTH` | `64` | FIFO storage capacity in entries |
 | `WIDTH` | `8` | Data width in bits |
 
-The supported parameter range and implementation constraints still need to be established and verified.
-
 ## Declared Interface
 
 | Signal | Direction | Width | Description |
@@ -34,9 +32,7 @@ The supported parameter range and implementation constraints still need to be es
 | `full` | Output | 1 bit | FIFO full-status indicator |
 | `empty` | Output | 1 bit | FIFO empty-status indicator |
 
-This table reflects the ports declared in the source file. It does not imply that all control conditions or status behavior have been implemented correctly.
-
-## Intended Functional Behavior
+## Functional Behavior
 
 The design is intended to behave as a conventional synchronous FIFO:
 
@@ -45,22 +41,6 @@ The design is intended to behave as a conventional synchronous FIFO:
 3. `empty` indicates that no readable data is available.
 4. `full` indicates that no additional data can be accepted.
 5. Read and write operations are coordinated using the common clock.
-
-The exact behavior for simultaneous read and write requests, reset release, and attempts to read while empty or write while full must be specified and verified in the RTL and testbench.
-
-## Verification Plan
-
-A self-checking testbench should cover at least:
-
-- Reset assertion and release; initial empty status.
-- Single write and single read operations.
-- Multiple writes followed by reads, checking first-in/first-out ordering.
-- Filling the FIFO and checking the full condition.
-- Draining the FIFO and checking the empty condition.
-- Read requests while empty and write requests while full.
-- Simultaneous read/write requests, including at full and empty boundaries.
-- Pointer wraparound and repeated fill/drain cycles.
-- Multiple legal `DEPTH` and `WIDTH` parameter configurations.
 
 ## Current Verification Status
 
@@ -73,17 +53,4 @@ Once verification collateral is added, this section should include:
 - Test scenarios and pass/fail summary.
 - Relevant waveform or synthesis artifacts, where useful.
 
-## Planned Project Layout
 
-```text
-Synchronous_FIFO/
-├── RTL/
-│   └── FIFO.v
-├── TB/
-│   └── tb_fifo.sv
-├── sim/
-│   └── run_sim.sh
-└── README.md
-```
-
-This is a proposed structure. The `TB/` and `sim/` files should be added when they exist; empty placeholder directories are not required.

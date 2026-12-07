@@ -7,6 +7,7 @@ module Synchronous_FIFO #(
     input r_en,
     input reset,
     input [WIDTH - 1:0] d_in,
+    
     output reg [WIDTH - 1:0] d_out,
     output full,
     output empty

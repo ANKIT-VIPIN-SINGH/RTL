@@ -194,9 +194,7 @@ module FIFO_TB ;
         reset_ff();
         //simultaneous_r_w();   requires debugging for simultaneous read and write
 
-        $display("--------------------------------");
         $display("ALL TESTS PASSED!");
-        $display("--------------------------------");
 
         $finish;
 

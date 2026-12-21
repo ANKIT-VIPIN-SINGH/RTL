@@ -134,7 +134,7 @@ module FIFO_TB ;
     end
 
     w_en = 0;
-    r_en = 0;
+    r_en = 1;
 
     @(posedge clk);
     #1;
@@ -142,6 +142,8 @@ module FIFO_TB ;
     if(d_out !== 123) begin
         $fatal(1,"SIMULTANEOUS READ AND WRITE TEST FAILED....");
     end
+
+    r_en = 0;
 
     $display("SIMULTANEOUS READ AND WRITE PASS");
 
@@ -192,13 +194,11 @@ module FIFO_TB ;
         else $display("EMPTY FLAG PASS");
 
         reset_ff();
-        //simultaneous_r_w();   requires debugging for simultaneous read and write
+        simultaneous_r_w();   
 
         $display("ALL TESTS PASSED!");
 
         $finish;
-
-
 
     end
 

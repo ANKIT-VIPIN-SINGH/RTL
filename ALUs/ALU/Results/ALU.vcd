@@ -1,0 +1,117 @@
+$date
+	Mon Dec 21 15:48:09 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module ALU_tb $end
+$var wire 1 ! zero $end
+$var wire 8 " y [7:0] $end
+$var wire 1 # overflow $end
+$var wire 1 $ negative $end
+$var wire 1 % carry $end
+$var parameter 4 & ADD $end
+$var parameter 4 ' AND $end
+$var parameter 4 ( NOT $end
+$var parameter 4 ) OR $end
+$var parameter 4 * ROL $end
+$var parameter 4 + ROR $end
+$var parameter 4 , SLL $end
+$var parameter 4 - SLT $end
+$var parameter 4 . SLTU $end
+$var parameter 4 / SRA $end
+$var parameter 4 0 SRL $end
+$var parameter 4 1 SUB $end
+$var parameter 32 2 WIDTH $end
+$var parameter 4 3 XOR $end
+$var reg 8 4 a [7:0] $end
+$var reg 8 5 b [7:0] $end
+$var reg 4 6 op [3:0] $end
+$scope module DUT $end
+$var wire 8 7 a [7:0] $end
+$var wire 8 8 b [7:0] $end
+$var wire 4 9 op [3:0] $end
+$var wire 1 ! zero $end
+$var wire 1 $ negative $end
+$var parameter 4 : ADD $end
+$var parameter 4 ; AND $end
+$var parameter 4 < NOT $end
+$var parameter 4 = OR $end
+$var parameter 4 > ROL $end
+$var parameter 4 ? ROR $end
+$var parameter 4 @ SLL $end
+$var parameter 4 A SLT $end
+$var parameter 4 B SLTU $end
+$var parameter 4 C SRA $end
+$var parameter 4 D SRL $end
+$var parameter 4 E SUB $end
+$var parameter 32 F WIDTH $end
+$var parameter 4 G XOR $end
+$var reg 1 % carry $end
+$var reg 1 # overflow $end
+$var reg 8 H y [7:0] $end
+$upscope $end
+$scope task check $end
+$var reg 8 I a_in [7:0] $end
+$var reg 8 J b_in [7:0] $end
+$var reg 4 K op_in [3:0] $end
+$var reg 8 L x_y [7:0] $end
+$var reg 4 M x_znvc [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 G
+b1000 F
+b1 E
+b111 D
+b1000 C
+b1010 B
+b1001 A
+b110 @
+b1100 ?
+b1011 >
+b11 =
+b101 <
+b10 ;
+b0 :
+b100 3
+b1000 2
+b1 1
+b111 0
+b1000 /
+b1010 .
+b1001 -
+b110 ,
+b1100 +
+b1011 *
+b11 )
+b101 (
+b10 '
+b0 &
+$end
+#0
+$dumpvars
+b0 M
+b10000 L
+b0 K
+b1000 J
+b1000 I
+b10000 H
+b0 9
+b1000 8
+b1000 7
+b0 6
+b1000 5
+b1000 4
+0%
+0$
+0#
+b10000 "
+0!
+$end
+#1000

@@ -24,12 +24,19 @@ module ALU #(
     //output register
     output reg [WIDTH-1:0] y,
     //flags for the alu
-    output zero,
+    output reg zero,
     output reg carry, 
-    output negative,
+    output reg negative,
     output reg overflow
 );
     always @(*) begin
+    	
+    	zero = 0;
+    	carry = 0;
+    	negative = 0;
+    	overflow = 0;
+        y = 0;
+    	
         case(op) 
 
             AND: y = a&b;
@@ -59,17 +66,14 @@ module ALU #(
                 overflow = ((a[WIDTH-1] == b[WIDTH-1])&&(a[WIDTH-1] != y[WIDTH-1]));
             end
             SUB: begin
-                carry = 0;
-                overflow = 0;
-                y = a-b;
-                overflow = ((a[WIDTH-1] == b[WIDTH-1])&&(a[WIDTH-1] != y[WIDTH-1]));
+                y = a - b;
+                carry = 1'b0;
+                overflow = (a[WIDTH-1] != b[WIDTH-1]) && (y[WIDTH-1] != a[WIDTH-1]);
             end
 
         endcase
+        negative = (y[WIDTH-1] == 1);
+        zero = (y == 8'b0);
     end
-
-    //some flags dont need to be modified in an always block,so wire is fine for them
-    assign zero = (y == 8'b0);
-    assign negative = (y[WIDTH-1] == 1);
     
 endmodule

@@ -7,7 +7,8 @@ A portfolio of digital design projects focused on RTL development and functional
 | Project | Location | Status |
 |---|---|---|
 | Synchronous FIFO | [`Memory_Design/Synchronous_FIFO/`](Memory_Design/Synchronous_FIFO/) | RTL and Verification added |
-| ALU | [`ALUs/ALU/`](ALUs/ALU/) | RTL and Verification added |
+| ALU | [`ALUs/ALU/`](ALUs/ALU/) | RTL and Verification added | 
+| UART | [`Communication/UART/`](Communication/UART) | RTL and Verification added for baud rae gen. and RTL added for Transmitter |
 
 ## Tools
 

@@ -8,55 +8,35 @@ module UART_tx (
     output busy
 );
 
-localparam IDLE = 8'hFF ,
-           START = 8'h00 ,
-           DATA1 = 8'h01 ,
-           DATA2 = 8'h02 ,
-           DATA3 = 8'h03 ,
-           DATA4 = 8'h04 ,
-           DATA5 = 8'h05 ,
-           DATA6 = 8'h06 ,
-           DATA7 = 8'h07 ,
-           DATA8 = 8'h08 ,
-           STOP = 8'h09 ;
+localparam IDLE = 4'hF ,
+           START = 4'h0 ,
+           DATA = 4'h8 ,
+           STOP = 4'h9 ;
 
-reg [7:0] state ;
-
-always @(posedge bd_tick) begin
-    if(reset) begin
-        state <= IDLE ;
-    end
-    else if(tx_strt) begin
-        state <= START ;
-    end
-    else if(state < STOP) begin
-        state <= state + 1'b1 ;
-    end
-    else begin
-        state <= IDLE ;
-    end
-
-end
-
+reg [3:0] state ;
 reg [8:0] data ;
 
-
-always @(posedge bd_tick) begin
-    if(state == IDLE) begin
-        data[0] <= 1'b1 ;
+always @(posedge i_clk) begin
+    if(reset) begin
+        state <= IDLE ;
+        data <= 9'b111111111 ;
     end
-    else if(state == START) begin
-        data <= {i_data ,1'b0};
+    else if(tx_strt && (state == IDLE && bd_tick)) begin
+        state <= START ;
+        data <= {i_data ,1'b0} ;
     end
-    else if(state < STOP) begin
-        data <= {1'b1 ,data[8:1]};
+    else if(bd_tick) begin
+        if(state < STOP) begin
+            state <= state + 1'b1 ;
+            data <= {1'b1 ,data[8:1]} ;
+        end
+        else if(state == STOP) begin
+        state <= IDLE ;
     end
-    else if(state == STOP) begin
-        data[0] <= 1'b1 ;
     end
 end
 
-assign busy = (state !== IDLE) ;
 assign tx = data[0] ;
+assign busy = (state != IDLE) ;
 
 endmodule
